@@ -1,0 +1,177 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+    <title>Explore Notes - NoteHub</title>
+
+    <link href="{% static 'images/logo.jpg' %}" rel="icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link href="{% static 'style.css' %}" rel="stylesheet"/>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="{% url 'index' %}">
+            <img alt="" src="{% static 'images/logo.jpg' %}"/>
+            NoteHub
+        </a>
+
+        <nav class="nav flex-column">
+
+            <a class="nav-link" href="{% url 'index' %}">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-link active" href="{% url 'explore' %}">
+                <i class="bi bi-compass"></i>
+                Explore Notes
+            </a>
+
+            <a class="nav-link" href="{% url 'upload' %}">
+                <i class="bi bi-cloud-arrow-up"></i>
+                Upload Notes
+            </a>
+
+            <a class="nav-link" href="{% url 'my-notes' %}">
+                <i class="bi bi-journal-text"></i>
+                My Notes
+            </a>
+            {% include 'includes/logout_button.html' %}
+        </nav>
+    </aside>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button aria-label="Menu" class="btn btn-outline-primary" id="menuBtn">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <strong class="text-primary">
+                NoteHub
+            </strong>
+        </div>
+
+        <main class="content">
+
+            <div class="page-head">
+                <h1>Explore Notes</h1>
+                <p>Search by title or filter by subject.</p>
+            </div>
+
+            <div class="box mb-3">
+
+                <div class="row g-3">
+
+                    <div class="col-md-8">
+                        <input
+                            aria-label="Search"
+                            class="form-control"
+                            id="search"
+                            placeholder="Search notes by title"
+                        />
+                    </div>
+
+                    <div class="col-md-4">
+                        <select class="form-select" id="category">
+
+                            <option value="">All subjects</option>
+                            <option>Computer Science</option>
+                            <option>Mathematics</option>
+                            <option>Management</option>
+                            <option>Electronics</option>
+                            <option>English</option>
+
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="text-muted" id="count"></p>
+
+            <!-- Available Notes -->
+            
+            <div class="row g-3" id="exploreGrid">
+
+                {% for note in notes %}
+
+                <div class="col-md-6 col-xl-4 explore-note"
+                    data-title="{{ note.title|lower }}"
+                    data-subject="{{ note.subject }}">
+
+                    <div class="note-card">
+
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+
+                            <span class="tag">
+                                <i class="bi bi-journal me-1"></i>
+                                {{ note.subject }}
+                            </span>
+
+                            <small class="text-muted">
+                                {{ note.uploaded_at|date:"d M Y" }}
+                            </small>
+
+                        </div>
+
+                        <h6 class="mt-3">
+                            <a href="{% url 'note-details' %}?id={{ note.id }}">
+                                {{ note.title }}
+                            </a>
+                        </h6>
+
+                        <p class="small text-muted">
+                            {{ note.description|truncatechars:80 }}
+                        </p>
+
+                        <a href="{{ note.pdf_file.url }}"
+                            class="btn btn-primary btn-sm"
+                            download>
+                                <i class="bi bi-download me-1"></i>
+                                Download PDF
+                        </a>
+
+                        <a class="btn btn-outline-primary btn-sm"
+                            href="{{ note.pdf_file.url }}"
+                            target="_blank">
+                                <i class="bi bi-eye me-1"></i>
+                                View
+                        </a>
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-12">
+                    <div class="box text-center text-muted py-5">
+                        No notes available yet.
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>
+```
